@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "钓鱼邮件 AI 识别",
+  "version": "1.1.0",
+  "description": "基于大模型(DeepSeek)的钓鱼邮件文本风险识别工具，打开网页邮件后自动读取页面文字并判断是否为钓鱼邮件",
+  "short_description": "打开网页邮件，自动识别钓鱼风险。",
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
+  "host_permissions": ["https://api.deepseek.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "钓鱼邮件 AI 识别",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
