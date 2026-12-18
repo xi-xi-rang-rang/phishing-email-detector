@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>钓鱼邮件 AI 识别</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>钓鱼邮件 AI 识别</h1>
+      <button id="settings-btn" class="icon-btn" title="设置 API Key">&#9881;</button>
+    </header>
+
+    <div id="settings-panel" class="panel hidden">
+      <label for="api-key">DeepSeek API Key</label>
+      <input type="password" id="api-key" placeholder="sk-...">
+      <button id="save-key" class="btn secondary">保存</button>
+    </div>
+
+    <label for="mail-text">邮件文本（打开插件时自动读取当前页面）</label>
+    <textarea id="mail-text" rows="8" placeholder="打开网页邮件后点击插件图标会自动读取页面文字，也可在此手动粘贴或编辑..."></textarea>
+
+    <button id="analyze-btn" class="btn primary">识别是否为钓鱼邮件</button>
+    <button id="read-page-btn" class="btn secondary">重新读取当前页面文字</button>
+    <div id="status" class="status hidden"></div>
+
+    <div id="result" class="hidden">
+      <div id="risk-badge" class="badge"></div>
+      <div class="section">
+        <h3>可疑特征</h3>
+        <ul id="features"></ul>
+      </div>
+      <div class="section">
+        <h3>风险说明</h3>
+        <p id="explanation"></p>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
